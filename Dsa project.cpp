@@ -114,6 +114,10 @@ public:
         else if (c.id > root->data.id) {
             root->right = insert(root->right, c);
         }
+		else {
+           cout << "Duplicate ID not allowed" << endl;
+			return root;
+         }
 
         return root;
     }
@@ -197,6 +201,10 @@ int main() {
     		cin>>c.id;
     		cout<<"Enter no of tickets "<< endl;
     		cin>>c.No_tickets;
+			if (b.search(b.root, c.id)) {
+            cout << "Duplicate ID not allowed!" << endl;
+            break;
+             }
     		q.enqueue(c);
     		b.root=b.insert(b.root,c);
     		break;
